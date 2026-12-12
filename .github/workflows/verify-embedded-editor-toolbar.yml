@@ -16,7 +16,7 @@ jobs:
         with:
           bun-version-file: .bun-version
       - run: bun install --frozen-lockfile --ignore-scripts
-      - run: bun test src/live-example/example-view.test.ts
+      - run: bun test src/live-example
       - run: bunx tsc --noEmit
       - run: bunx prettier --check src/live-example/component.ts src/live-example/example-view.test.ts src/live-example/styles.ts src/live-example/types.ts
       - run: bun build verify-toolbar-fixture.ts --target browser --outfile toolbar-fixture.js
